@@ -1,0 +1,40 @@
+\section{CP-SAT Main Results}
+\label{sec:results}
+
+All \UOneRecords{} U1 and 60{,}720 total confirmatory runs returned a validated schedule (0 invalid, 0 unsolved).
+
+\subsection{A. Repeated rounds vs.\ single-round and native search}
+
+\input{tables/main_results}
+
+
+Table~\ref{tab:main} gives absolute PI; Figure~\ref{fig:forest} gives the six pairwise comparisons against \crit{} with 95\% CIs and significance. \textbf{C1, C2, C4 and C5 hold}: \crit{} beats \base{} (\UOneBTwocritVsBZeroiaipRel\%, Holm $p=\UOneBTwocritVsBZeroiaipHolm$), \rnd{} (\UOneBTwocritVsBOnerandomRel\%), \precn{} (\UOneBTwocritVsBFourprecRel\%) and \native{} (\UOneBTwocritVsBFivenativeOnewRel\%), while \rnd{} itself is not significantly better than \base{} ($\UOneBOnerandomVsBZeroiaipRel$\%): repeating the restricted stage with an \emph{unstructured} neighbourhood adds almost nothing by itself.
+
+\begin{figure*}[t]
+\centering
+\includegraphics{figures/forest_u1.pdf}
+\caption{U1 confirmatory: mean relative PI difference (\crit{} vs.\ each comparator) with 95\% bootstrap CI (stream-clustered, $n=\UOneN$); filled markers and solid CIs are significant (Holm $p<0.05$ and CI excludes zero), open squares are not. Recomputed directly from \texttt{confirmatory\_analysis.json}.}
+\label{fig:forest}
+\end{figure*}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/trajectories.pdf}
+\caption{Median gap to $z^*$ over time, U1 confirmatory streams (1{,}000 instance-step-seed combinations per size per method; real archived trajectories, not illustrative). At $B=8$\,s, \crit{} and \tw{} reach \FigTwoOneFiveCritAt\% / \FigTwoOneFiveTwAt\% ($15{\times}15$) and \FigTwoTwoZeroCritAt\% / \FigTwoTwoZeroTwAt\% ($20{\times}20$) median gap, both ahead of \base{} (\FigTwoOneFiveSrAt\% / \FigTwoTwoZeroSrAt\%).}
+\label{fig:traj}
+\end{figure}
+
+\subsection{B. Native solver search and worker count (RQ4)}
+
+\crit{} vs.\ \native{} (1 worker, confirmed from logs to run all four scheduling LNS generators on one thread): \UOneBTwocritVsBFivenativeOnewRel\% (Holm $p=\UOneBTwocritVsBFivenativeOnewHolm$) --- \textbf{C5 holds}. At four workers (U3, confirmed from logs to run the same four generators alongside three more), \crit{} vs.\ \ph{} is \UThreeBTwocritVsBSixporthintRel\% (Holm $p=\UThreeBTwocritVsBSixporthintHolm$) --- not significant under the pre-registered sign test, although its bootstrap CI (\UThreeBTwocritVsBSixporthintCIRel\%) excludes zero, so a small residual advantage is possible but not established; \crit{} vs.\ \base{} and vs.\ \tw{} at four workers are \UThreeBTwocritVsBZeroiaipRel\% and \UThreeBTwocritVsBThreetimewinRel\% in magnitude, neither significant. \textbf{C6 fails}: with CP-SAT's own multi-worker scheduling LNS active, the external rounds' advantage is no longer established. Four workers use $4\times$ the core-seconds of every one-worker setting; this is a wall-clock comparison, not an equal-CPU one.
+
+\subsection{C. Robustness across budgets, severity and benchmarks (RQ6)}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.97\linewidth]{figures/robustness_heatmap.pdf}
+\caption{Relative PI difference, \crit{} vs.\ \base{} and vs.\ \ph{}, across every confirmatory setting. Dashed outline: not significant (Holm $p<0.05$ and CI excludes 0, both required). Recomputed directly from \texttt{confirmatory\_analysis.json}.}
+\label{fig:heatmap}
+\end{figure*}
+
+Figure~\ref{fig:heatmap} consolidates U1 and U3--U9: the advantage over \base{} holds in every setting except the shortest budget (U4, 2\,s: \UFourBTwocritVsBZeroiaipRel\%, Holm $p=\UFourBTwocritVsBZeroiaipHolm$) and the four-worker setting, and is strongest on published benchmark bases (\UNineBTwocritVsBZeroiaipRel\%, U9). The advantage over \ph{} is larger and more consistently significant than the advantage over \base{} throughout, except again at four workers, where it also narrows sharply (U3: \UThreeBTwocritVsBSixporthintRel\%) relative to one worker (U1: \UOneBTwocritVsBSixporthintRel\%).

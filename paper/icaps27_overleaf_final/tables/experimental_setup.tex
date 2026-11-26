@@ -1,0 +1,29 @@
+% Table 3: experimental configuration (extracted verbatim from manuscript.tex).
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{ll}
+\toprule
+Parameter & Value \\
+\midrule
+Instance sizes & $m \times m$ full job shops, $m \in \{15,20\}$ \\
+Durations & integer, uniform in $[5,50]$ \\
+Deltas per stream & 10, weights 0.4/0.2/0.25/0.15 \\
+ & (arrival/cancellation/duration/outage) \\
+Solver & CP-SAT, OR-Tools 9.15, 1 worker \\
+ & (4 in U3), $B=8$\,s (2/30\,s in U4/U5) \\
+Development streams & seeds 301--310, 3 rounds, frozen \\
+ & before any confirmatory run \\
+Confirmatory streams & seeds 1101--1120 (40 $=$ 2 sizes \\
+ & $\times$ 20 seeds), solver seeds 0--4 \\
+Unit of inference & stream (base instance for U9) \\
+Tests & exact sign test, Holm-corrected \\
+ & within setting; bootstrap 95\% CI \\
+ & (10{,}000 resamples), stream-clustered \\
+Equivalence margin & $\pm10\%$ of comparator mean PI \\
+ & (pre-registered, critical vs.\ time-window) \\
+\bottomrule
+\end{tabular}
+\caption{Experimental configuration. Nine settings (U1 primary; U2 mechanism-isolation; U3 four workers; U4/U5 budget; U6/U7/U8 disruption-specific/severity; U9 34 published bases, Taillard/DMU/SWV/YN) run in fixed order on the held-out streams, confirmed unused elsewhere in this project's history.}
+\label{tab:exp}
+\end{table}

@@ -1,0 +1,16 @@
+% Algorithm 1 (extracted verbatim from manuscript.tex).
+\begin{algorithm}[t]
+\caption{One round of repeated restricted reoptimization}
+\label{alg:round}
+\begin{algorithmic}[1]
+\REQUIRE incumbent $S$, disrupted operations $D$, targeting rule $\tau$, local deadline $T$
+\STATE recompute $S$'s longest binding chains (calendar-aware: outages, releases, commitments)
+\STATE build $N$ from $\tau$ (critical chain / random / time window / random precedence), seeded at $D$, $|N|$ matched across rules
+\STATE solve $\mathcal{P}_{\mathrm{imp}}(S,N)$: the base neighbourhood $\mathcal{P}(S,N)$ (full model + $S$'s machine order outside $N$) plus $C_{\max}\le U{-}1$; hint $S$
+\IF{a validated $S'$ is returned}
+  \STATE $S \gets S'$; repeat while time $<T$ remains
+\ELSE
+  \STATE INFEASIBLE: no strictly better schedule in $\mathcal{P}(S,N)$; UNKNOWN/time-out: no conclusion. Stop (M1) \textbf{or} continue to the fixed round count (M2)
+\ENDIF
+\end{algorithmic}
+\end{algorithm}

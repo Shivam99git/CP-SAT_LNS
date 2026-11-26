@@ -1,0 +1,20 @@
+% Table 2: method configuration (extracted verbatim from manuscript.tex).
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{2.3pt}
+\begin{tabular}{lccccc}
+\toprule
+Method & Portf. & Select. & Rep. & Targeting & $w$ \\
+\midrule
+\base{} & Y & Y & N & critical chain & 1 \\
+\crit{} & Y & Y & Y & critical chain & 1 \\
+\rnd{} & Y & Y & Y & random ($|N|$-m.) & 1 \\
+\tw{} & Y & Y & Y & time window ($|N|$-m.) & 1 \\
+\precn{} & Y & Y & Y & random precedence & 1 \\
+\ph{} & Y & N & N & -- (hinted only) & 1/4 \\
+\native{} & Y & N & N & native LNS & 1 \\
+\bottomrule
+\end{tabular}
+\caption{Method configuration: portfolio, single selective stage, repeated rounds, round targeting rule, worker count $w$ (\ph{} is run at both 1 and 4 workers; all repeated-round methods and \base{} use 1 worker).}
+\label{tab:methods}
+\end{table}

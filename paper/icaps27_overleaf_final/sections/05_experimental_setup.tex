@@ -1,0 +1,9 @@
+\section{Experimental Methodology}
+\label{sec:methodology}
+
+\input{tables/experimental_setup}
+
+
+\paragraph{Criteria (fixed before the run).} C1: \crit\ beats \base\ by $\ge5\%$, CI upper $<0$, Holm $p<0.05$. C2: beats \rnd. C3: vs.\ \tw, classified superior/inferior/equivalent/inconclusive by the equivalence rule above. C4: beats \precn. C5: beats \native\ (1 worker). C6: beats \ph\ at 4 workers. \textbf{STRONG GO} requires C1--C6 all favourable; \textbf{CONDITIONAL GO} requires C1 and validity but allows C3 non-superior or C6 to fail; \textbf{NO-GO} if C1 fails or C3 is inferior.
+
+\paragraph{Independent re-verification.} All 60{,}720 confirmatory runs were re-checked by a second analysis pipeline sharing no code with the one that produced the reported statistics. Every one of the 33 reported confirmatory comparisons reproduced to floating-point rounding (relative-difference error $<1.2\times10^{-16}$), with identical win/loss counts and Holm-adjusted $p$-values in every case (\texttt{re\-sults/\-fi\-nal\_i\-caps/\-ver\-i\-fied\_met\-rics.json}). For this revision a third, code-disjoint script recomputed all \ReproRecords{} top-level run records and \ReproComparisons{} comparisons from the raw trajectory files alone (maximum deviation $\ReproMaxErr$ percentage points, \ReproWLMismatch{} win/loss mismatches). A run record is one method on one instance-step; it contains several internal solver calls (initial stage, rounds, global stage), \RestrStatusTotal{} of them restricted solves.

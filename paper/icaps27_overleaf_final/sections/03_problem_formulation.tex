@@ -1,0 +1,17 @@
+\section{Problem Formulation}
+\label{sec:setting}
+
+A \emph{stream} is a sequence of job-shop instances $I_0,\dots,I_T$, with $I_t$ obtained from $I_{t-1}$ by an arrival, a cancellation, a duration change or a machine outage. Operations have integer durations, job precedence, machine no-overlap (including outage intervals) and optional release dates and commitments. Each instance is solved within a wall-clock budget $B$ covering construction, model building, solving and validation.
+
+\input{tables/notation}
+
+
+\begin{equation}
+g(\tau) = \begin{cases} 1 & \tau < t_{\mathrm{first}} \\ (z(\tau)-z^*)/z^* & \tau \ge t_{\mathrm{first}} \end{cases}
+\label{eq:gap}
+\end{equation}
+\begin{equation}
+\mathrm{PI} = \frac{1}{B}\int_0^B g(\tau)\,d\tau
+\label{eq:pi}
+\end{equation}
+with $z^*$ shared per instance across all compared methods \citep{berthold2013}.

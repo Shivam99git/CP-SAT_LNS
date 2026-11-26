@@ -1,0 +1,33 @@
+\section{Incumbent and Restricted-Reoptimization Framework}
+\label{sec:method}
+
+The base pipeline \base{} (reused unchanged from a prior stage of this project) (i) builds a portfolio of validated incumbents --- repairs of the previous schedule plus dispatching rules --- retaining each improving member as soon as it is built; (ii) restricts CP-SAT to a 25\%-of-operations breadth-first neighbourhood grown from the disrupted operations, with $C_{\max}\le U-1$, until $0.6B$ elapsed or a proof of optimality/infeasibility of the restricted problem; (iii) continues with unrestricted, hinted CP-SAT until $B$. Figure~\ref{fig:framework} shows this pipeline and which stages each compared method includes. Our integration (\crit{} and its matched controls, Algorithm~\ref{alg:round}) repeats step (ii) while the local window remains and the previous round improved the incumbent, recomputing the targeting-relevant structure each round rather than reusing a stale one.
+
+\begin{figure*}[t]
+\centering
+\scalebox{0.92}{\input{figures/figure1_framework.tex}}
+\caption{The unified pipeline and stage presence by method; $U(t)=\min\{C_{\max}(S): S$ a validated incumbent by time $t\}$.}
+\label{fig:framework}
+\end{figure*}
+
+\input{algorithms/unified_algorithm}
+
+
+One monotonic deadline covers the portfolio, every round, and the final unrestricted stage. The incumbent $S$ satisfies every kept arc, so $S\in\mathcal{P}(S,N)$; but it violates the cutoff, so $S\notin\mathcal{P}_{\mathrm{imp}}(S,N)$, and the hint is a search hint, not a feasible start. The incumbent is therefore retained \emph{outside} the solver and replaced only by a validated strictly better schedule, which makes the retained objective non-increasing. An INFEASIBLE round is a proof that $\mathcal{P}(S,N)$ contains nothing better (\RestrStatusInfeasible{} of the \RestrStatusTotal{} restricted solves in the confirmatory campaign); an UNKNOWN round (\RestrStatusUnknown) or a capped FEASIBLE round (\RestrStatusFeasible{}, improved without an optimality proof) proves nothing about the rest of $\mathcal{P}(S,N)$. All outcomes are recorded.
+
+\subsection{Neighbourhood-targeting strategies (RQ3)}
+\label{sec:lns}
+
+Every control in Table~\ref{tab:methods} shares the identical initial incumbent, round policy, local window, global continuation and worker count as \crit{}, differing only in how each round's neighbourhood is chosen, so that any PI difference is attributable to neighbourhood \emph{content} rather than to a resource asymmetry. \tw{} and \precn{} are external, size-matched analogues of CP-SAT's own \texttt{Scheduling\-Time\-Window\-Neighborhood\-Generator} and \texttt{Random\-Precedence\-Scheduling\-Neighborhood\-Generator}.
+
+\input{tables/algorithm_comparison}
+
+
+Two protocols measure different things. \textbf{M1} (end-to-end) runs each method until the local window closes or a round fails to improve: it measures what a deployed pipeline obtains, and round counts differ between methods. \textbf{M2} fixes 6 rounds of at most 0.4\,s each, regardless of success: it equalizes the \emph{number} of rounds, but not the restricted-solver time a round consumes, the difficulty of the restricted subproblem, presolve effort, or the time left for the global continuation (all measured below). Neither protocol isolates neighbourhood content alone.
+
+For RQ4, \native{} is \ph{} run with \texttt{interleave\_search} on one worker, and \ph{} at four workers is CP-SAT's default multi-worker portfolio; both were verified from saved logs to activate all four internal scheduling LNS generators (\texttt{re\-sults/\-fi\-nal\_i\-caps/\-sol\-ver\_logs/}). We compare native search only at matched worker count, never across worker counts; at four workers (U3), the comparison uses $4\times$ the CPU-seconds of every one-worker setting by design, since U3 tests whether the external pipeline's advantage survives the solver's own parallel search, not whether CPU-seconds are held equal (a resource-normalized, equal-core-second variant was not run; see Discussion and Limitations).
+
+\subsection{Correctness and the certificate result}
+\label{sec:certificate}
+
+The restriction machinery (kept-arc construction, the restricted model builder, the critical-chain computation) is reused unchanged from a prior stage, verified against two independent oracles (full enumeration and an independently-built CP-SAT model) on \OracleEnumCases\ and \OracleCpsatCases\ randomized cases with zero bound violations; for this study we additionally verified, on 250 randomized instances across all ten neighbourhood strategies with outages, release dates and commitments, that every restricted optimum lies between the full-problem optimum and the incumbent's value. Failed or non-improving rounds are recorded, resumption reproduces byte-identical output, and all 487 tests pass. A sound lower-bound \emph{certificate} for a restricted neighbourhood, verified against 5{,}500 independent oracle cases with zero violations, was decisive for only 13 of 200 restricted neighbourhoods tested; CP-SAT itself already proves the same non-improvement in a median of 21\,ms, and certificate-gated skipping, releasing, or budget allocation produced no measurable change in primal integral. We report this as a completed negative result.

@@ -1,0 +1,20 @@
+% Table 4: U1 main results (extracted verbatim from manuscript.tex).
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrr}
+\toprule
+Method (U1, $n=\UOneN$) & mean PI & final gap \\
+\midrule
+\crit{} & \UOneMeanBTwocrit & \UOneGapBBTwocrit\% \\
+\tw{} & \UOneMeanBThreetimewin & \UOneGapBBThreetimewin\% \\
+\rnd{} & \UOneMeanBOnerandom & \UOneGapBBOnerandom\% \\
+\precn{} & \UOneMeanBFourprec & \UOneGapBBFourprec\% \\
+\base{} (IAIP-SR) & \UOneMeanBZeroiaip & \UOneGapBBZeroiaip\% \\
+\ph{} & \UOneMeanBSixporthint & \UOneGapBBSixporthint\% \\
+\native{} (1w) & \UOneMeanBFivenativeOnew & \UOneGapBBFivenativeOnew\% \\
+\bottomrule
+\end{tabular}
+\caption{U1 absolute PI and final gap to $z^*$ by method (lower is better for both). Time-to-first-incumbent is $\approx$\UOneTfirstMsBTwocrit\,ms for every method, since it is dominated by the shared portfolio stage, not a differentiator. Figure~\ref{fig:forest} gives pairwise relative differences with CIs.}
+\label{tab:main}
+\end{table}
